@@ -20,6 +20,7 @@ import {
   generateYear12PricingEmailTemplate,
   generateSelectiveEntryPricingEmailTemplate,
   generateMockExamPricingEmailTemplate,
+  generatePublicSpeakingPricingEmailTemplate,
 } from "./templates";
 
 // Email data type without the terms checkbox
@@ -410,6 +411,19 @@ export async function sendGradePricingEmail(
       case "Year 10": 
         emailTemplate = generateMockExamPricingEmailTemplate();
         subject = "Year 10 Mock Exam Program Details & Pricing - Aspire Academics";
+        break;
+        
+      case "PS-Year 5":
+      case "PS-Year 6":
+      case "PS-Year 7":
+      case "PS-Year 8":
+      case "PS-Year 9":
+      case "PS-Year 10":
+        emailTemplate = generatePublicSpeakingPricingEmailTemplate();
+        subject = `${schoolGrade.replace(
+          "PS-",
+          ""
+        )} Public Speaking Program Details & Pricing - Aspire Academics`;
         break;
       default:
         return {

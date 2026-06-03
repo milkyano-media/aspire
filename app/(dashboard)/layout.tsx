@@ -5,6 +5,7 @@ import { use, useState, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { CircleIcon, Home, LogOut, Menu, X } from "lucide-react";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { User } from "@/lib/db/schema";
 import useSWR, { mutate } from "swr";
 import { SmoothScrollLink } from "@/components/ui/smooth-scroll-link";
@@ -25,6 +26,20 @@ function UserMenu() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { data: user } = useSWR<User>("/api/user", fetcher);
   const router = useRouter();
+
+  const pathname = usePathname();
+
+  const registrationLabel =
+
+    pathname === "/mock-exam-registration"
+
+      ? "Mock Exam Registration"
+
+      : pathname === "/speaking-registration"
+
+      ? "Public Speaking Registration"
+
+      : "Registration";
 
   async function handleSignOut() {
     await signOut();
@@ -59,18 +74,34 @@ function UserMenu() {
         >
           Contact Us
         </Link>
-        <Link
-          href="/registration"
-          className="text-base font-semibold hover:text-white text-gray-200 transition-colors"
-        >
-          Registration
-        </Link>
-        <Link
-          href="/mock-exam-registration"
-          className="text-base font-semibold hover:text-white text-gray-200 transition-colors"
-        >
-          Mock Exam Registration
-        </Link>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="group flex items-center gap-1 text-base font-semibold hover:text-white text-gray-200 transition-colors cursor-pointer">
+              {registrationLabel}
+              <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+            </button>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent className="w-60">
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link href="/registration">
+                Registration
+              </Link>
+            </DropdownMenuItem>
+
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link href="/mock-exam-registration">
+                Mock Exam Registration
+              </Link>
+            </DropdownMenuItem>
+
+            <DropdownMenuItem asChild className="cursor-pointer">
+              <Link href="/speaking-registration">
+                Public Speaking Registration
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Button
           asChild
           className="rounded-full bg-orange-500 hover:bg-orange-600 text-white"
@@ -232,6 +263,13 @@ function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Mock Exam Registration
+              </Link>
+              <Link
+                href="/speaking-registration"
+                className="block px-4 py-3 text-base font-semibold text-gray-200 hover:bg-gray-700 hover:text-white rounded-md transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Public Speaking Registration
               </Link>
               <SmoothScrollLink
                 href="/#form"

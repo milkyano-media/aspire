@@ -2,9 +2,9 @@
 
 import { Footer } from "@/components/aspire/Footer";
 import MockExamHero from "@/components/aspire/MockExamRegistration/MockExamHero";
-import ParentForm from "@/components/aspire/Registration/ParentForm";
+import ParentForm from "@/components/aspire/MockExamRegistration/ParentForm";
 import MockExamStudentForm from "@/components/aspire/MockExamRegistration/MockExamStudentForm";
-import TermAndCondition from "@/components/aspire/Registration/TermAndCondition";
+import TermAndCondition from "@/components/aspire/MockExamRegistration/TermAndCondition";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {

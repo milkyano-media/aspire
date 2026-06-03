@@ -3439,6 +3439,175 @@ Director | Aspire Academics
   return { html, text };
 }
 
+export function generatePublicSpeakingPricingEmailTemplate(): EmailTemplate {
+  const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Speaking Registration - Aspire Academics</title>
+</head>
+<body style="margin:0; padding:0; font-family: Arial, sans-serif; background-color:#f5f5f5;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="padding:20px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; overflow:hidden;">
+
+          <tr>
+            <td style="background:#002366; padding:30px; text-align:center;">
+              <h1 style="color:#ffffff; margin:0;">Aspire Academics</h1>
+              <p style="color:#ffffff; margin-top:8px;">
+                Public Speaking Program
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:30px; color:#333333; font-size:16px; line-height:1.6;">
+
+              <p>Dear {{parentName}},</p>
+
+              <p>
+                Thank you for registering for the Aspire Academics
+                <strong>Public Speaking Program</strong>.
+              </p>
+
+              <p>
+                We have successfully received your registration for
+                <strong>{{studentName}}</strong>.
+              </p>
+
+              <p>
+                Our team is currently reviewing your submission and will
+                contact you shortly with program information, pricing details,
+                commencement dates and next steps.
+              </p>
+
+              <div style="background:#f1f3f6; padding:15px; border-radius:5px; margin:20px 0;">
+                <strong>Aspire Public Speaking Program</strong><br>
+                <span style="font-size:13px; color:#666;">
+                  Designed for Year 5 – Year 10 Students
+                </span>
+              </div>
+
+              <h3 style="margin-top:30px;">What Students Will Develop</h3>
+
+              <ul style="padding-left:20px;">
+                <li>Confidence speaking in front of an audience</li>
+                <li>Effective communication and presentation skills</li>
+                <li>Speech structure and delivery techniques</li>
+                <li>Critical thinking and response development</li>
+                <li>Leadership and self-expression</li>
+                <li>Public speaking strategies for academic and personal growth</li>
+              </ul>
+
+              <h3 style="margin-top:30px;">Next Steps</h3>
+
+              <p>
+                A member of our team will be in touch shortly with:
+              </p>
+
+              <ul style="padding-left:20px;">
+                <li>Program information</li>
+                <li>Pricing details</li>
+                <li>Available commencement dates</li>
+                <li>Enrolment options</li>
+              </ul>
+
+              <p>
+                If you have any questions in the meantime, please feel free to
+                contact our team.
+              </p>
+
+              <!-- SIGNATURE -->
+              <p style="margin:20px 0 0 0;">Kind regards,</p>
+
+              <p style="color:#002366; font-weight:bold; margin:5px 0;">
+                Yaseen Muntasir
+              </p>
+
+              <p style="color:#666666; margin:0 0 20px 0;">
+                Director | Aspire Academics
+              </p>
+
+              <!-- LOGO -->
+              <img
+                src="https://aspireacademics.au/logo.png"
+                alt="Aspire Academics Logo"
+                style="width:120px; height:auto; margin-top:10px;"
+              />
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="background:#f8f9fa; padding:20px; text-align:center;">
+              <p style="margin:0;"><strong>Aspire Academics</strong></p>
+              <p style="margin:5px 0;">Melbourne, Victoria, Australia</p>
+              <p style="margin:0;">
+                Email:
+                <a
+                  href="mailto:info@aspireacademics.au"
+                  style="color:#FF8C00; text-decoration:none;"
+                >
+                  info@aspireacademics.au
+                </a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `.trim();
+
+  const text = `
+ASPIRE ACADEMICS
+Public Speaking Program
+
+Dear {{parentName}},
+
+Thank you for registering for the Aspire Academics Public Speaking Program.
+
+We have successfully received your registration for {{studentName}}.
+
+Our team is currently reviewing your submission and will contact you shortly with:
+
+• Program information
+• Pricing details
+• Available commencement dates
+• Enrolment options
+
+WHAT STUDENTS WILL DEVELOP
+
+• Confidence speaking in front of an audience
+• Effective communication and presentation skills
+• Speech structure and delivery techniques
+• Critical thinking and response development
+• Leadership and self-expression
+• Public speaking strategies for academic and personal growth
+
+NEXT STEPS
+
+A member of our team will be in touch shortly with further information regarding the program and enrolment process.
+
+If you have any questions in the meantime, please feel free to contact our team.
+
+Kind regards,
+
+Yaseen Muntasir
+Director | Aspire Academics
+
+info@aspireacademics.au
+`.trim();
+
+  return { html, text };
+}
+
 
 export { generateEnrollmentEmailTemplate, generateYear3PricingEmailTemplate };
 
