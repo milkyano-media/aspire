@@ -70,7 +70,8 @@ export function CourseSelector({
         (course) =>
           course.name.includes("Activities") ||
           course.name.includes("VCE") ||
-          course.name.toLowerCase().includes("mock"),
+          course.name.toLowerCase().includes("mock") ||
+          course.name.toLowerCase().includes("public speaking"),
       ),
     [courses],
   );
