@@ -17,7 +17,11 @@ export function SuccessScreen() {
           open={open}
           onOpenChange={setOpen}
         >
-        <DialogContent className="max-w-6xl h-[90vh] p-0 overflow-hidden">
+        <DialogContent
+            className="max-w-6xl h-[90vh] p-0 overflow-hidden"
+            onPointerDownOutside={(e) => e.preventDefault()}
+            onEscapeKeyDown={(e) => e.preventDefault()}
+          >
           <DialogHeader className="sr-only">
             <DialogTitle>Book Your Consultation</DialogTitle>
           </DialogHeader>
