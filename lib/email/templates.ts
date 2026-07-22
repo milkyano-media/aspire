@@ -184,10 +184,10 @@ export function generateEmailTemplate(data: EmailFormData): EmailTemplate {
               <div style="background-color: #fff3e6; border-left: 4px solid #FF8C00; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
                 <h3 style="color: #002366; margin: 0 0 15px 0; font-size: 18px;">What Happens Next?</h3>
                 <ul style="color: #333333; font-size: 15px; line-height: 1.8; margin: 0; padding-left: 20px;">
-                  <li>Our team will review your request within 24 hours</li>
-                  <li>If you haven't already, please book your consultation time using the Calendly link that appeared after submitting the form</li>
-                  <li>We'll send you a confirmation email with your consultation details</li>
-                  <li>During the consultation, we'll discuss your goals and how we can help you achieve them</li>
+                  <li>Your consultation request has been received successfully.</li>
+                  <li>You will now be redirected to our booking page to choose a suitable consultation time.</li>
+                  <li>Once your booking is confirmed, you'll receive a confirmation email with your meeting details.</li>
+                  <li>During the consultation, we'll discuss your goals and how we can help you achieve them.</li>
                 </ul>
               </div>
 
@@ -195,7 +195,12 @@ export function generateEmailTemplate(data: EmailFormData): EmailTemplate {
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 30px;">
                 <tr>
                   <td align="center">
-                    <a href="https://calendly.com/aspire-academics123/30min" style="display: inline-block; background-color: #FF8C00; color: #ffffff; text-decoration: none; padding: 14px 30px; border-radius: 6px; font-size: 16px; font-weight: bold;">Book Your Consultation Now</a>
+                    <a
+                      href="${process.env.NEXT_PUBLIC_GHL_BOOKING_URL}"
+                      style="display:inline-block;background:#FF8C00;color:#fff;text-decoration:none;padding:14px 30px;border-radius:6px;font-size:16px;font-weight:bold;"
+                    >
+                      Book Your Consultation
+                    </a>
                   </td>
                 </tr>
               </table>

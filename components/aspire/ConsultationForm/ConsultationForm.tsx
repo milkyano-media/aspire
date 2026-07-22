@@ -7,32 +7,10 @@ import { RoleToggle } from "./RoleToggle";
 import { CountryCodeSelect } from "./CountryCodeSelect";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/gtm";
-import { submitToPabbly, submitToExternalAPI } from "@/lib/form-api";
 import { sendConsultationConfirmation } from "@/app/(dashboard)/actions/consultation";
 
 interface ConsultationFormProps {
   onSuccess: () => void;
-}
-
-declare global {
-  interface Window {
-    Calendly?: {
-      initPopupWidget: (options: {
-        url: string;
-        prefill?: {
-          name: string;
-          email: string;
-          customAnswers?: {
-            a1: string;
-          };
-        };
-        utm?: {
-          utmSource: string;
-          utmMedium: string;
-        };
-      }) => void;
-    };
-  }
 }
 
 export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
@@ -54,57 +32,42 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
 
   const onSubmit = async (data: ConsultationFormData) => {
     try {
-      // Prepare submission data
       const submissionData = {
         role: data.role,
         name: data.name,
         email: data.email,
-        phone: `${data.countryCode} ${data.phone}`,
+        phone: `${data.countryCode}${data.phone.replace(/^0/, "")}`,
         city: data.city,
         schoolYear: data.schoolYear || "",
         program: data.program,
         message: data.message || "",
       };
 
-      // Submit to both APIs and send confirmation email in parallel
-      const [pabblyResult, externalApiResult, emailResult] = await Promise.allSettled([
-        submitToPabbly(submissionData),
-        submitToExternalAPI({
-          formData: {
-            ...submissionData,
-            submittedAt: new Date().toISOString(),
-          },
-          spreadsheetUrl: process.env.NEXT_PUBLIC_SPREADSHEET_URL!,
-          emailReceiver: process.env.NEXT_PUBLIC_FORM_EMAIL_RECEIVER!,
-          metadata: {
-            formType: "consultation_request",
-            subject: "New Aspire Academics Consultation Request",
-          },
-        }),
-        sendConsultationConfirmation(data),
-      ]);
+      const response = await fetch("/api/ghl", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(submissionData),
+      });
 
-      // Check Pabbly result (critical path)
-      if (pabblyResult.status === "rejected") {
-        console.error("Pabbly submission error:", pabblyResult.reason);
-        alert("Error submitting form. Please try again.");
-        return;
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Failed to submit consultation."
+        );
+      }
+      
+
+      if (!response.ok) {
+        throw new Error("Failed to submit consultation.");
       }
 
-      // Log external API errors silently
-      if (externalApiResult.status === "rejected") {
-        console.error("External API submission error:", externalApiResult.reason);
-        // Continue flow - silent failure as requested
-      }
+      await sendConsultationConfirmation(data);
 
-      // Log confirmation email errors silently
-      if (emailResult.status === "rejected") {
-        console.error("Confirmation email error:", emailResult.reason);
-        // Continue flow - silent failure
-      }
-
-      // GTM Tracking
       const nameParts = data.name.split(" ");
+
       trackEvent("form_submit", {
         email: data.email,
         phone: submissionData.phone,
@@ -116,31 +79,16 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
         form_name: "Consultation Form",
       });
 
-      // Show success screen
       onSuccess();
 
-      // Open Calendly popup after 1 second
-      setTimeout(() => {
-        if (typeof window !== "undefined" && window.Calendly) {
-          window.Calendly.initPopupWidget({
-            url: process.env.NEXT_PUBLIC_CALENDLY_URL!,
-            prefill: {
-              name: data.name,
-              email: data.email,
-              customAnswers: {
-                a1: `City: ${data.city} - Program: ${data.program} - School Year: ${data.schoolYear || "N/A"} - Message: ${data.message || "N/A"}`,
-              },
-            },
-            utm: {
-              utmSource: "website",
-              utmMedium: "consultation-form",
-            },
-          });
-        }
-      }, 1000);
+    setTimeout(() => {
+      window.location.href =
+        process.env.NEXT_PUBLIC_GHL_BOOKING_URL!;
+    }, 1000);
+    
     } catch (error) {
-      console.error("Unexpected error in form submission:", error);
-      alert("Error submitting form. Please try again.");
+      console.error(error);
+      alert("Unable to submit your consultation request. Please try again.");
     }
   };
 
