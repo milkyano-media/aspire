@@ -8,6 +8,7 @@ import { CountryCodeSelect } from "./CountryCodeSelect";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/gtm";
 import { sendConsultationConfirmation } from "@/app/(dashboard)/actions/consultation";
+import { useState } from "react";
 
 interface ConsultationFormProps {
   onSuccess: () => void;
@@ -58,11 +59,6 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
           result.message || "Failed to submit consultation."
         );
       }
-      
-
-      if (!response.ok) {
-        throw new Error("Failed to submit consultation.");
-      }
 
       await sendConsultationConfirmation(data);
 
@@ -81,11 +77,6 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
 
       onSuccess();
 
-    setTimeout(() => {
-      window.location.href =
-        process.env.NEXT_PUBLIC_GHL_BOOKING_URL!;
-    }, 1000);
-    
     } catch (error) {
       console.error(error);
       alert("Unable to submit your consultation request. Please try again.");
