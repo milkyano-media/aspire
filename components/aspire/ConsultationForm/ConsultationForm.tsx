@@ -8,7 +8,7 @@ import { CountryCodeSelect } from "./CountryCodeSelect";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/gtm";
 import { sendConsultationConfirmation } from "@/app/(dashboard)/actions/consultation";
-import { useState } from "react";
+import { useRef } from "react";
 
 interface ConsultationFormProps {
   onSuccess: () => void;
@@ -31,7 +31,12 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
 
   const role = watch("role");
 
+  const isProcessingRef = useRef(false);
+
   const onSubmit = async (data: ConsultationFormData) => {
+    if (isProcessingRef.current) return;
+    isProcessingRef.current = true;
+
     try {
       const submissionData = {
         role: data.role,
@@ -76,10 +81,11 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
       });
 
       onSuccess();
-
     } catch (error) {
       console.error(error);
       alert("Unable to submit your consultation request. Please try again.");
+    } finally {
+      isProcessingRef.current = false;
     }
   };
 
@@ -274,8 +280,32 @@ export function ConsultationForm({ onSuccess }: ConsultationFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-4 w-full rounded-lg bg-orange-500 py-3 font-medium text-white hover:bg-orange-600 disabled:opacity-50"
+          aria-busy={isSubmitting}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-500 py-3 font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
+          {isSubmitting && (
+            <svg
+              className="h-5 w-5 animate-spin text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              />
+            </svg>
+          )}
           {isSubmitting ? "Submitting..." : "Claim My Free Consultation"}
         </button>
       </form>
